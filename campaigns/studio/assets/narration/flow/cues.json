@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.5,
+    "end": 2.633,
+    "zh": "华东的周报还没跑完",
+    "en": "Does the southern team have to wait"
+  },
+  {
+    "start": 2.633,
+    "end": 4.733,
+    "zh": "华南的就得等着吗？",
+    "en": "for the eastern report to finish?"
+  },
+  {
+    "start": 5.867,
+    "end": 8.333,
+    "zh": "选好华南，再点运行",
+    "en": "Select South and run the workflow again."
+  },
+  {
+    "start": 8.333,
+    "end": 10.767,
+    "zh": "两份周报就能同时生成",
+    "en": "Both reports are now in progress."
+  },
+  {
+    "start": 11.433,
+    "end": 13.5,
+    "zh": "华东的报告已经能看了",
+    "en": "Read the eastern report"
+  },
+  {
+    "start": 13.5,
+    "end": 15.6,
+    "zh": "华南的还在生成",
+    "en": "while the southern one finishes."
+  }
+]

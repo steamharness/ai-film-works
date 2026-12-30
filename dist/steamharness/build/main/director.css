@@ -1,0 +1,228 @@
+/* The host already provides window controls. Keep project actions on one line. */
+:root{--nav:clamp(186px,14.5vw,211px)}
+.topbar{height:46px;padding:0 15px 0 0;gap:17px;flex-wrap:nowrap}
+.brand-block,body:not([data-page=desk]) .brand-block{padding-left:10px;gap:7px}
+.brand{gap:7px;font-size:16px;letter-spacing:.015em}
+.brand .identity{width:24px;height:23px}
+.top-actions{gap:6px}
+.topbar .icon-btn,.topbar .primary,.topbar .secondary{height:31px;min-height:31px;border-radius:7px}
+.topbar .icon-btn{width:31px}
+.topbar .primary,.topbar .secondary{padding-inline:12px;font-size:13px}
+.topbar .primary svg,.topbar .secondary svg{width:16px;height:16px}
+.topbar .search{height:31px;width:min(39vw,460px);border-radius:7px;padding-inline:10px;gap:7px;margin:0;order:0}
+.topbar .search input{font-size:13px}
+#breadcrumb{font-size:13px;max-width:42%}
+#compactSearch,#finishSearch{display:none}
+#nav{padding-inline:9px}
+.nav-title{margin-top:17px;margin-bottom:5px}
+.nav-item{min-height:33px;padding-inline:9px;gap:8px}
+#views,#folders{gap:2px}
+#footprint{padding-block:12px 14px}
+#renderTask{top:53px}
+body[data-page=desk] #showNav{display:inline-flex}
+@media(min-width:896px){
+  body.nav-folded #desk{grid-template-columns:minmax(0,1fr)}
+  body.nav-folded #nav{display:none}
+  body.nav-folded .brand-block{width:auto}
+  .folder-options{top:3px}
+}
+@media(max-width:895px){
+  .topbar{gap:10px;padding-right:11px}
+  .topbar .search{width:auto}
+}
+@media(max-width:740px){
+  .topbar{height:44px;gap:6px;padding-right:8px}
+  .brand-block,body:not([data-page=desk]) .brand-block{padding-left:6px;gap:3px}
+  .topbar .search{display:none;flex-basis:0}
+  .top-actions{gap:4px;margin-left:0}
+  .topbar .primary,.topbar .secondary{padding-inline:10px}
+  body[data-page=desk] #compactSearch{display:inline-flex;margin-left:auto}
+  body:not([data-page=desk]) .top-actions{margin-left:auto}
+  body[data-page=desk].searching :is(.brand-block,#compactSearch,.top-actions){display:none}
+  body[data-page=desk].searching :is(#searchBox,#finishSearch){display:flex}
+  body[data-page=desk].searching #searchBox{margin-left:9px;flex:1}
+  .topbar #compactSearch.active{color:var(--accent);background:var(--active)}
+}
+@media(max-width:500px){
+  .topbar .brand{font-size:15px}
+  .topbar .identity{width:22px;height:21px}
+  .topbar .icon-btn{height:31px;width:29px}
+  .topbar .primary{padding-inline:9px;font-size:12px;gap:4px}
+}
+@media(max-width:362px){
+  .topbar .brand span{display:none}
+  .topbar .primary{padding-inline:8px}
+}
+
+/* One uninterrupted toolbar for the director, without the gallery header underneath. */
+body.composing .topbar,body:is(.expanded,.card) :is(#directorBar,#sessions,#screenGrip,#directorShade,#referenceHead){display:none}
+#directorBar{display:flex;flex:none;align-items:center;gap:7px;height:46px;min-width:0;background:var(--panel);
+  padding:0 12px 0 8px;border-bottom:1px solid var(--line)}
+#directorBar .icon-btn,#directorBar .link-btn,#directorBar .primary{height:31px;min-height:31px;border-radius:7px}
+#directorBar .icon-btn{width:31px}
+#directorBar .primary{padding:0 11px;font-size:13px;gap:5px}
+#directorBar .primary svg{width:16px;height:16px;stroke-width:2}
+#directorBar .link-btn{padding:0 8px;gap:6px;font-size:13px}
+#directorBack{color:var(--ink)}
+#directorBar button[aria-expanded=true],#directorBar button[aria-pressed=true]{color:var(--accent);background:var(--active)}
+#directorBar .bar-line{height:17px;width:1px;background:var(--line);flex:none;margin-inline:4px}
+.director-actions{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}
+.director-name{font-size:15px;font-weight:650;white-space:nowrap;margin-left:1px}
+.trail{font-size:15px;color:var(--muted);padding-left:5px}
+#sessionMenu{color:var(--soft);max-width:38vw;flex:0 1 auto;height:31px;padding:0 8px;border-radius:7px;gap:5px}
+#sessionMenu:hover{color:var(--ink);background:var(--hover)}
+#sessionMenu strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:530}
+#sessionMenu svg{height:13px;width:13px}
+#sessionLive,.live-indicator,.draft-label{color:var(--ok);white-space:nowrap;font-size:12px;flex:none;line-height:20px}
+#sessionLive::before,.live-indicator::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;
+  border-radius:50%;vertical-align:2px;margin-right:5px}
+.draft-label{color:var(--accent)}
+#sessionLive{padding-inline:5px}
+
+/* The chat keeps its original iframe and subscriptions during all layout changes. */
+body.composing:not(.expanded,.card) #watch{--history:clamp(202px,15.8vw,270px);--reference:31vw;--history-col:0px;--ref-col:0px;
+  display:grid;position:relative;isolation:isolate;overflow:hidden;min-height:0;min-width:0;
+  grid-template-columns:var(--history-col) minmax(0,1fr) var(--ref-col);grid-template-rows:minmax(0,1fr)}
+body.composing:not(.expanded,.card) #watch.history-docked{--history-col:var(--history)}
+body.composing:not(.expanded,.card) #watch.preview-docked{--ref-col:var(--reference)}
+body.composing #rail{grid-column:2;grid-row:1;min-height:0;height:100%;min-width:0;overflow:hidden;border:0;background:var(--base)}
+body.composing #director{height:100%;min-width:0;position:relative}
+#chatStage{position:relative;min-height:0;min-width:0;flex:1;overflow:hidden}
+#chat{position:absolute;inset:0}
+#chat>*{width:100%;height:100%;min-width:0;min-height:0}
+#connection{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px;color:var(--soft);font-size:14px}
+#reconnect{color:var(--accent)}
+#previewSyncError{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:4px 10px;color:var(--soft);font-size:13px}
+#screenGrip{position:absolute;z-index:5;right:calc(var(--reference) - 5px);width:11px;top:0;bottom:0;cursor:col-resize;touch-action:none}
+#screenGrip:before{content:"";position:absolute;top:0;bottom:0;width:1px;left:5px;background:var(--line)}
+#screenGrip:after{content:"";position:absolute;left:4px;top:calc(50% - 20px);width:3px;height:40px;border-radius:3px;background:var(--rule)}
+#screenGrip:is(:hover,:focus-visible):before,.resizing #screenGrip:before{width:2px;background:var(--brand)}
+#screenGrip:is(:hover,:focus-visible):after,.resizing #screenGrip:after{background:var(--brand)}
+.resizing{user-select:none;cursor:col-resize}
+.resizing #chatStage{pointer-events:none}
+
+/* Session browser */
+#sessions{display:flex;flex-direction:column;grid-column:1;grid-row:1;min-height:0;min-width:0;overflow:hidden;
+  background:var(--nav-bg);border-right:1px solid var(--line)}
+.sessions-top,#referenceHead{display:flex;align-items:center;gap:3px;flex:none;min-height:46px;padding:7px 11px 7px 17px}
+.sessions-top h2,#referenceHead h2{font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px;margin-right:auto}
+.sessions-top .icon-btn,#referenceHead .icon-btn{width:28px;height:28px}
+.sessions-top svg,#referenceHead svg{width:16px;height:16px}
+#sessionCount{font-size:12px;color:var(--muted);font-weight:480;font-variant-numeric:tabular-nums}
+#sessionFilter{margin:0 12px 7px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;
+  background:var(--base);height:33px;color:var(--muted);flex:none;padding:0 9px}
+#sessionFilter input{min-width:0;width:100%;font-size:13px;line-height:1.5;appearance:none;outline:0;color:var(--ink);
+  padding:0;background:none;border:0}
+#sessionFilter svg{height:15px;width:15px}
+#sessionFilter:focus-within{border-color:var(--brand)}
+#sessionRows,#sessionOutput{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain}
+#sessionRows{padding:0 9px 20px;flex:1}
+.session-group{margin-top:11px}
+.session-group h3,#sessionFilms h3{font-size:12px;color:var(--muted);font-weight:530;display:flex;align-items:center;gap:5px;margin:0 8px 7px}
+.session-group h3 svg{width:13px;height:13px}
+.session-row{position:relative;margin:0 0 4px;border-radius:9px}
+.session-row.current{background:var(--active);color:var(--accent)}
+.session-row.current:before{content:"";position:absolute;inset:13px auto 13px 0;width:3px;min-height:16px;background:var(--brand);border-radius:6px}
+.session-row:not(.current):hover{background:var(--hover)}
+.session-link{width:100%;display:flex;align-items:stretch;flex-direction:column;padding:10px 11px;gap:4px;
+  min-height:43px;text-align:left;overflow:hidden;line-height:1.5}
+.session-row-top{display:flex;align-items:center;gap:9px}
+.session-row-top strong,.session-film strong{font-size:14px;font-weight:570;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.session-row-top time{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px;flex:none}
+.session-row.current .session-row-top time{color:var(--accent)}
+.session-excerpt{display:flex;gap:6px;align-items:flex-start;line-height:1.55;color:var(--soft);font-size:12.5px}
+.session-excerpt span:not(.live-indicator,.draft-label){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  text-overflow:ellipsis;overflow:hidden;overflow-wrap:anywhere}
+.session-more{position:absolute;right:6px;top:6px;height:27px;width:27px;color:var(--accent);visibility:hidden}
+.session-more:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.session-row:is(:hover,:focus-within,:has([aria-expanded=true])) .session-more{visibility:visible}
+.session-row.current:is(:hover,:focus-within,:has([aria-expanded=true])) time{visibility:hidden}
+#sessionNotice,.session-empty{padding:14px 15px;color:var(--soft);font-size:13px;line-height:1.6}
+.session-empty{text-align:center;padding-top:22px}.session-empty button{margin-top:7px}
+#sessionFilms{display:flex;flex-direction:column;padding:14px 9px 11px;border-top:1px solid var(--line);max-height:36%;min-height:0}
+.session-film{display:flex;text-align:left;width:100%;padding:7px 8px;gap:9px}
+.session-film:hover{background:var(--hover)}
+.session-film img{width:56px;height:38px;border-radius:5px;object-fit:contain;background:#08090e}
+.session-film div{display:flex;flex-direction:column;flex:1;gap:2px;min-width:0}
+.session-film strong{font-size:13px}
+.session-film small{font-size:11.5px;color:var(--soft)}
+.session-film svg{width:15px;height:15px;color:var(--soft)}
+#directorShade{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:#080c1761;z-index:9}
+body.composing #watch.history-float #sessions,body.composing #watch.preview-float #preview{position:absolute;grid-column:auto;grid-row:auto;inset:0 auto 0 0;z-index:10;width:min(306px,88%);height:100%;
+  box-shadow:var(--shadow)}
+body.composing #watch.preview-float #preview{inset:0 0 0 auto;width:min(490px,100%);border-left:1px solid var(--line)}
+
+/* The reference pane is independent of the chat scroll position. */
+body.composing:not(.expanded,.card) #preview{grid-column:3;grid-row:1;min-height:0;overflow:auto;min-width:0;height:100%;
+  background:var(--nav-bg);padding:0 16px 19px;container:reference / inline-size}
+body.composing #referenceHead{padding:7px 0 8px;gap:7px}
+#referenceHead .link-btn{font-size:12px;min-height:28px;padding-inline:7px}
+body.composing:not(.expanded,.card) #player{max-height:none;min-height:0;border-radius:10px}
+body.composing:not(.expanded,.card) #player.vertical{height:clamp(240px,48vh,560px)}
+body.composing #title{font-size:18px;line-height:1.42}
+body.composing #properties{font-size:12px;margin-top:4px;line-height:1.6}
+body.composing .movie-row{padding:13px 0;gap:5px}
+body.composing .file-actions{gap:3px}
+body.composing .file-actions .icon-btn{width:29px;height:29px;border:0;background:none}
+body.composing .file-actions .icon-btn:hover{background:var(--hover)}
+body.composing .file-actions svg{width:16px;height:16px}
+body.composing #seriesNav{margin:12px 0;gap:2px;padding:4px}
+body.composing #seriesNav button{height:28px;font-size:12px;padding-inline:6px}
+body.composing #seriesNav .symbol{display:none}
+body.composing #seriesNav select{font-size:12px;padding-inline:3px}
+body.composing .chapter-heading{margin:9px 0}
+body.composing .chapter-heading h3{font-size:14px}
+body.composing .chapter-heading button{font-size:12px;padding-inline:5px;min-height:30px}
+body.composing #chapters{grid-template-columns:minmax(0,1fr);gap:6px}
+body.composing .chapter{display:grid;align-items:center;grid-template-columns:62px minmax(0,1fr);
+  padding:10px 12px;gap:2px 6px;border-radius:8px}
+body.composing .chapter time{grid-row:1/3;align-self:center;font-size:11.5px}
+body.composing .chapter strong{font-size:14px;margin-top:0;padding-right:14px}
+body.composing .chapter p{grid-column:2;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+body.composing #controls{padding:24px 9px 5px;gap:4px;font-size:11px}
+body.composing #controls .icon-btn{width:27px;height:28px}
+body.composing #controls .icon-btn svg{width:16px;height:16px}
+body.composing #bigPlay{width:44px;height:44px}
+body.composing #bigPlay svg{width:23px;height:23px}
+@container reference (max-width:398px){
+  body.composing #seriesNav{flex-wrap:wrap}
+  body.composing #seriesNav select{flex:1 1 calc(100% - 78px)}
+  body.composing #seriesNav .series-switch,body.composing #seriesNav .series-play{flex:1 1 45%}
+  body.composing .chapter{grid-template-columns:56px minmax(0,1fr);padding:8px 9px}
+}
+#prompts{padding:0 12px 12px;max-width:min(420px,calc(100vw - 26px));max-height:calc(100dvh - 24px);overflow:auto}
+#prompts .dialog-heading{padding:13px 8px 11px}
+#prompts p{color:var(--soft);font-size:13px;margin:14px 9px 8px}
+#prompts>button{display:flex;width:100%;justify-content:flex-start;gap:13px;text-align:left;padding:10px}
+#prompts>button:hover{background:var(--hover)}
+#prompts>button>span:first-child{padding:10px;border-radius:9px;background:var(--active);color:var(--accent)}
+#prompts>button>span:last-child{margin-left:auto;color:var(--muted)}
+#prompts strong,#prompts small{display:block}
+#prompts small{font-size:12px;color:var(--soft);margin-top:3px}
+@media(max-width:979px){
+  #focusChat{display:none}
+  #directorBar{gap:4px;padding-inline:6px}
+  #directorBar .bar-line{margin-inline:2px}
+  .director-actions{gap:3px}
+}
+@media(max-width:734px){
+  .director-name,.trail,#sessionLive,#directorBack>span:last-child,#directorBar .bar-line{display:none}
+  #sessionMenu{padding-inline:2px}
+  #directorBar .link-btn,#directorBar .primary{padding-inline:7px}
+  #directorBar{height:43px;gap:2px}
+  #directorBack{width:30px}
+  #directorBar .icon-btn{width:29px}
+  #directorBar #ideas span:last-child,#previewToggle span:last-child{display:none}
+  #directorBar #previewToggle,#directorBar #ideas{width:30px}
+}
+@media(max-width:487px){
+  .director-actions{gap:1px}
+  #directorBar .primary span:last-child{display:none}
+  #directorBar .primary{width:29px;height:29px;min-height:29px}
+  #directorBar #sessionMenu strong{font-size:13.5px}
+}
+@media(max-width:369px){
+  #directorBar{padding-inline:3px}
+  #directorBar .icon-btn{width:27px}
+}
+@media(max-height:430px){#sessionFilms{display:none}#referenceHead,.sessions-top{min-height:38px;padding-block:4px}}

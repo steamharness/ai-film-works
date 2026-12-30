@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0.333,
+    "end": 2.733,
+    "zh": "一个想法，怎么变成工具？",
+    "en": "How does an idea become a tool?"
+  },
+  {
+    "start": 3.267,
+    "end": 5.767,
+    "zh": "先在工作台，找回上次的项目",
+    "en": "Reopen a project on your workbench."
+  },
+  {
+    "start": 6.267,
+    "end": 8.767,
+    "zh": "想做什么，直接告诉助手",
+    "en": "Tell the assistant what you need."
+  },
+  {
+    "start": 9.3,
+    "end": 11.7,
+    "zh": "让工作流同时跑两份周报",
+    "en": "Run two reports in parallel."
+  },
+  {
+    "start": 12.2,
+    "end": 14.867,
+    "zh": "在看板上，预览不同尺寸",
+    "en": "Preview your board on different screens."
+  },
+  {
+    "start": 15.2,
+    "end": 17.833,
+    "zh": "串起三个入口，还能做短片",
+    "en": "Connect all three to make a film."
+  },
+  {
+    "start": 18.3,
+    "end": 20.7,
+    "zh": "沿着轨迹，找到出错的步骤",
+    "en": "Trace a failed step back to its cause."
+  },
+  {
+    "start": 21.133,
+    "end": 23.933,
+    "zh": "搜聊天记录，找回团队的决定",
+    "en": "Find a decision in team chat."
+  },
+  {
+    "start": 24.3,
+    "end": 26.8,
+    "zh": "做好的工具，分享给更多人",
+    "en": "Share your tool in the Store."
+  },
+  {
+    "start": 27.467,
+    "end": 29.467,
+    "zh": "SteamHarness Studio",
+    "en": "SteamHarness Studio"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.567,
+    "end": 2.233,
+    "zh": "每次收到报名表",
+    "en": "Still counting signups by hand"
+  },
+  {
+    "start": 2.233,
+    "end": 4.567,
+    "zh": "都要手动统计报名渠道吗？",
+    "en": "for each channel?"
+  },
+  {
+    "start": 5.867,
+    "end": 7.767,
+    "zh": "把表格交给助手",
+    "en": "Give the assistant your spreadsheet."
+  },
+  {
+    "start": 7.767,
+    "end": 10.3,
+    "zh": "请它按渠道做一块看板",
+    "en": "Ask for a dashboard by channel."
+  },
+  {
+    "start": 11.433,
+    "end": 13.667,
+    "zh": "先看清要写入的文件",
+    "en": "Review the file it wants to write"
+  },
+  {
+    "start": 13.667,
+    "end": 15.533,
+    "zh": "再决定是否允许",
+    "en": "before you approve."
+  }
+]

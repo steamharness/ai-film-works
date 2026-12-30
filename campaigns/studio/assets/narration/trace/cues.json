@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.6,
+    "end": 2.667,
+    "zh": "报名表里明明有城市",
+    "en": "The city is right there on the form."
+  },
+  {
+    "start": 2.667,
+    "end": 4.5,
+    "zh": "统计怎么还会失败？",
+    "en": "Why did the report fail?"
+  },
+  {
+    "start": 5.867,
+    "end": 8.4,
+    "zh": "打开这次运行的执行轨迹",
+    "en": "Open the trace for this run,"
+  },
+  {
+    "start": 8.4,
+    "end": 10.533,
+    "zh": "点开标红的“匹配城市”",
+    "en": "then select the failed city lookup."
+  },
+  {
+    "start": 11.433,
+    "end": 13.333,
+    "zh": "流程要找的是“城市”",
+    "en": "The workflow expects “City”."
+  },
+  {
+    "start": 13.333,
+    "end": 15.433,
+    "zh": "表头写的却是“城市名”",
+    "en": "The column says “City Name”."
+  }
+]

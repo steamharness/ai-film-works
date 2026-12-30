@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 制片厂 · 作品库</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="dialog.css">
+  <link rel="stylesheet" href="director.css">
+  <link rel="stylesheet" href="previews.css">
+</head>
+<body data-page="desk">
+  <header class="topbar">
+    <div class="brand-block">
+      <button class="icon-btn" id="showNav" data-icon="menu" aria-label="打开分类" aria-expanded="false"></button>
+      <button class="icon-btn" id="back" data-icon="back" aria-label="返回作品库" title="返回作品库" hidden></button>
+      <button class="brand" id="home" title="返回作品库" aria-label="AI 制片厂首页">
+        <svg class="identity" viewBox="0 0 38 34" fill="currentColor" aria-hidden="true">
+          <path d="M15 1H5a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h.5zM19 1l-9.5 32h7L26 5l-5-3.2Q20 1 19 1M29.6 7.5l-7.8 25L36 20a4.7 4.7 0 0 0-.3-7.3z"/>
+        </svg>
+        <span>AI 制片厂</span>
+      </button>
+    </div>
+    <button id="compactSearch" class="icon-btn" data-icon="search" title="搜索作品" aria-label="搜索作品" aria-controls="searchBox" aria-expanded="false"></button>
+    <label class="search" id="searchBox">
+      <span data-icon="search"></span>
+      <input type="search" id="query" maxlength="80" placeholder="搜索片名、标签、合集或分镜" aria-label="搜索作品">
+      <kbd>/</kbd>
+    </label>
+    <strong id="breadcrumb" hidden></strong>
+    <button id="finishSearch" class="link-btn">完成</button>
+    <div class="top-actions">
+      <button class="icon-btn" id="undo" data-icon="undo" aria-label="撤销上次整理" title="撤销上次整理" disabled></button>
+      <button class="icon-btn" id="refresh" data-icon="refresh" aria-label="刷新作品库" title="刷新作品库"></button>
+      <span class="divider"></span>
+      <button class="secondary" id="versus" title="打开双片对比台"><span data-icon="compare"></span><span>对比台</span></button>
+      <button class="primary" id="make" aria-controls="director" aria-expanded="false"><span data-icon="bot"></span><span>制作视频</span></button>
+    </div>
+  </header>
+
+  <div id="desk">
+    <button id="dim" aria-label="收起分类" hidden></button>
+    <aside id="nav" aria-label="作品分类">
+      <div class="nav-content">
+        <div class="nav-title"><h2>资料库</h2><button id="closeNav" class="icon-btn" data-icon="close" aria-label="收起分类"></button></div>
+        <nav id="views" aria-label="查看范围"></nav>
+        <div class="nav-title"><h2>我的合集</h2><button class="icon-btn" title="新建合集" aria-label="新建合集" id="newFolder" data-icon="plus"></button></div>
+        <nav id="folders" aria-label="自定义合集"></nav>
+        <div class="nav-title"><h2>标签</h2><button class="link-btn" id="resetTags" hidden>清除</button></div>
+        <div id="tags" aria-label="按标签筛选"></div>
+      </div>
+      <div id="footprint">
+        <div class="between"><span class="row"><span data-icon="disk"></span>本地原片</span><strong id="storage">—</strong></div>
+        <div class="distribution" id="distribution"></div>
+        <span id="libraryStats"></span>
+      </div>
+    </aside>
+
+    <main id="content">
+      <div class="inside">
+        <div class="error-strip" id="syncError" hidden role="alert"><span id="syncText"></span><button class="link-btn" id="syncRetry">重新加载</button></div>
+        <section id="shelf" aria-label="合集速览" hidden>
+          <div class="between shelf-title">
+            <button id="fold" aria-expanded="true" aria-controls="collectionRow">合集速览<span data-icon="down"></span></button>
+            <div class="row">
+              <button class="link-btn" id="addGroup"><span data-icon="folderPlus"></span>新建合集</button>
+              <div class="row" id="shelfPaging" hidden>
+                <button class="icon-btn" id="leftGroups" data-icon="left" aria-label="上一组合集"></button>
+                <button class="icon-btn" id="rightGroups" data-icon="right" aria-label="下一组合集"></button>
+              </div>
+            </div>
+          </div>
+          <div id="collectionRow"></div>
+        </section>
+        <div id="groupHeader" hidden></div>
+        <section id="movies" aria-label="视频列表">
+          <div class="toolbar">
+            <div class="heading"><h1 id="scope">全部作品</h1><span id="count">—</span>
+              <button id="scopeEdit" class="icon-btn" data-icon="more" aria-label="管理此合集" hidden></button>
+            </div>
+            <div class="tools">
+              <button class="tool" id="multiselect" aria-pressed="false"><span data-icon="choose"></span><span>多选</span></button>
+              <button class="tool" id="filters" aria-expanded="false" aria-controls="filterPanel"><span data-icon="sliders"></span><span>筛选</span><i hidden></i></button>
+              <button class="tool" id="sort"><span data-icon="sort"></span><span id="sortBy">最新创建</span><span data-icon="down"></span></button>
+              <div class="segments" aria-label="显示方式">
+                <button class="icon-btn" id="grid" data-icon="grid" aria-label="网格视图" title="网格视图" aria-pressed="true"></button>
+                <button class="icon-btn" id="rows" data-icon="list" aria-label="列表视图" title="列表视图" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+          <div id="filterPanel" hidden></div>
+          <div id="conditions" hidden></div>
+          <div id="selectionSummary" hidden></div>
+          <div id="list" class="grid" aria-label="作品" aria-busy="true"></div>
+          <div id="empty" class="empty" hidden><span data-icon="film"></span><h2></h2><p></p><button class="secondary"></button></div>
+          <button id="showMore" class="secondary" hidden>显示更多</button>
+        </section>
+      </div>
+    </main>
+    <div id="batch" role="toolbar" aria-label="批量操作" hidden></div>
+  </div>
+
+  <header id="directorBar" hidden>
+    <button id="directorBack" class="link-btn" title="返回作品库" aria-label="返回作品库"><span data-icon="back"></span><span>作品库</span></button>
+    <span class="bar-line"></span>
+    <button id="historyToggle" class="icon-btn" data-icon="panelLeft" aria-label="对话列表" aria-controls="sessions" aria-expanded="false"></button>
+    <span class="director-name">AI 导演</span><span class="trail">/</span>
+    <button id="sessionMenu" title="当前对话选项" aria-haspopup="true" disabled><strong id="sessionTitle">正在连接</strong><span data-icon="down"></span></button>
+    <span id="sessionLive" hidden>制作中</span>
+    <div class="director-actions">
+      <button id="newChat" class="primary" aria-label="新建对话" title="新建对话" disabled><span data-icon="plus"></span><span>新对话</span></button>
+      <button id="ideas" class="link-btn" title="制作灵感" aria-label="制作灵感" aria-controls="prompts" aria-expanded="false" disabled><span data-icon="idea"></span><span>灵感</span></button>
+      <span class="bar-line"></span>
+      <button id="previewToggle" class="link-btn" title="视频预览" aria-label="视频预览" aria-controls="preview" aria-expanded="false"><span data-icon="panelRight"></span><span>预览</span></button>
+      <button id="focusChat" class="icon-btn" data-icon="expand" title="专注对话" aria-label="专注对话" aria-pressed="false"></button>
+      <button id="closeChat" class="icon-btn" data-icon="close" title="返回作品详情" aria-label="返回作品详情"></button>
+    </div>
+  </header>
+  <div id="watch" hidden>
+    <button id="directorShade" aria-label="收起侧栏" tabindex="-1" hidden></button>
+    <aside id="sessions" aria-label="对话列表" hidden>
+      <div class="sessions-top">
+        <h2>对话<span id="sessionCount"></span></h2>
+        <button id="reloadSessions" class="icon-btn" aria-label="刷新对话" title="刷新对话" data-icon="refresh"></button>
+        <button id="hideSessions" class="icon-btn" aria-label="收起对话列表" title="收起对话列表" data-icon="panelLeft"></button>
+      </div>
+      <label id="sessionFilter"><span data-icon="search"></span>
+        <input type="search" id="sessionQuery" maxlength="100" autocomplete="off" aria-label="搜索对话" placeholder="搜索对话">
+      </label>
+      <div id="sessionNotice" role="status" hidden></div>
+      <nav id="sessionRows" aria-label="历史对话"></nav>
+      <section id="sessionFilms" hidden><h3>本次对话的作品</h3><div id="sessionOutput"></div></section>
+    </aside>
+    <div id="screenGrip" role="separator" aria-label="调整预览宽度" aria-orientation="vertical" aria-controls="preview" tabindex="0" title="拖动调整预览宽度，双击还原" hidden></div>
+    <main id="preview" aria-label="视频预览">
+      <div id="referenceHead" hidden>
+        <h2>视频预览<span id="previewCount"></span></h2>
+        <button id="chooseFilms" class="link-btn" aria-label="选择预览视频" title="从作品库选择视频" disabled><span data-icon="plus"></span>选片</button>
+        <button id="directorCompare" class="link-btn" title="打开对比台"><span data-icon="compare"></span>对比</button>
+        <button id="hidePreview" class="icon-btn" aria-label="收起视频预览" title="收起视频预览" data-icon="close"></button>
+      </div>
+      <section id="noPreview" hidden>
+        <span class="blank-film" data-icon="film"></span>
+        <h3 id="noPreviewTitle">当前对话还没有视频</h3>
+        <p id="noPreviewText">导演打开或制作的视频会出现在这里。你也可以自己选片。</p>
+        <button id="chooseFirst" class="secondary"><span data-icon="plus"></span>从作品库选择</button>
+      </section>
+      <section id="previewList" aria-label="当前对话的预览视频" hidden>
+        <div id="previewTabs" aria-label="切换预览视频"></div>
+        <div id="previewActions">
+          <div id="previewSteps">
+            <button class="icon-btn" title="上一个视频" aria-label="上一个预览视频" data-icon="left" id="previousPreview"></button>
+            <span id="previewPosition"></span>
+            <button class="icon-btn" title="下一个视频" aria-label="下一个预览视频" data-icon="right" id="nextPreview"></button>
+          </div>
+          <span id="previewOrigin"><span id="previewSource"></span> <small id="previewContextStatus" hidden></small></span>
+          <button class="link-btn" id="removePreview" title="从当前预览移除，保留原片">移除</button>
+          <button class="link-btn" id="clearPreviews" title="清空当前对话的预览列表，保留原片">清空</button>
+        </div>
+      </section>
+      <div class="viewer" id="viewer">
+        <div id="player" tabindex="0" role="group" aria-label="播放器，空格播放或暂停，左右方向键快进或后退">
+          <video id="film" playsinline preload="auto" disablepictureinpicture></video>
+          <button id="bigPlay" aria-label="播放视频" title="播放视频" data-icon="play" hidden></button>
+          <div class="stage-status" id="stageStatus" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span><span id="stageLabel">正在读取视频</span>
+            <button class="secondary" id="retry" hidden>重试</button>
+          </div>
+          <div id="controls" hidden>
+            <button id="play" class="icon-btn" title="播放" aria-label="播放" data-icon="play"></button>
+            <output id="elapsed">00:00</output>
+            <input id="timeline" type="range" min="0" max="1" step=".01" value="0" aria-label="视频进度">
+            <output id="total">00:00</output>
+            <button id="audio" class="icon-btn" title="静音" aria-label="静音" data-icon="sound"></button>
+            <button id="expand" class="icon-btn" title="放大预览" aria-label="放大预览" data-icon="expand"></button>
+          </div>
+        </div>
+        <article id="details" hidden>
+          <div class="movie-row">
+            <div class="info"><h2 id="title"></h2><p id="properties"></p></div>
+            <div class="file-actions">
+              <button class="icon-btn" id="star" data-icon="heart" title="收藏" aria-label="收藏" aria-pressed="false"></button>
+              <button class="icon-btn" id="editMovie" data-icon="edit" title="编辑作品资料" aria-label="编辑作品资料"></button>
+              <button class="icon-btn" id="more" data-icon="more" title="作品操作" aria-label="作品操作"></button>
+            </div>
+          </div>
+          <nav id="seriesNav" aria-label="系列选集" hidden></nav>
+          <div class="chapter-heading"><h3>分镜</h3>
+            <div class="row"><button id="version" class="link-btn"><span data-icon="cut"></span>调整分镜</button>
+            <button id="remix" class="link-btn" title="将原分镜填入 AI 导演草稿"><span data-icon="bot"></span><span id="remixLabel">再做一版</span></button></div>
+          </div>
+          <div id="chapters"></div>
+        </article>
+      </div>
+    </main>
+    <aside id="rail" aria-label="作品详情与创作">
+      <section id="library"></section>
+      <section id="director" hidden>
+        <div id="connection" role="status"><span id="connectionText">正在连接 AI 导演…</span><button id="reconnect" class="link-btn" hidden>重新连接</button></div>
+        <div id="previewSyncError" role="status" hidden>当前影片尚未同步给导演，不影响发送。<button id="retryPreviewSync" class="link-btn">重试同步</button></div>
+        <div id="chatStage"><div id="chat"></div></div>
+      </section>
+    </aside>
+  </div>
+
+  <main id="compare" hidden aria-label="双片对比">
+    <div class="compare-inner">
+      <div class="compare-heading">
+        <h1>对比台</h1>
+        <div class="segments">
+          <button id="parallel" aria-pressed="true"><span data-icon="compare"></span>并排</button>
+          <button id="wipe" aria-pressed="false"><span data-icon="split"></span>滑动对比</button>
+        </div>
+      </div>
+      <div class="ab-select">
+        <label><b>A</b><select id="filmA" aria-label="选择影片 A"></select><output id="stampA" aria-label="A 时码" title="分、秒、帧（30 fps）">00:00:00</output></label>
+        <button class="icon-btn" id="swap" data-icon="swap" title="交换两部作品" aria-label="交换两部作品"></button>
+        <label><b>B</b><select id="filmB" aria-label="选择影片 B"></select><output id="stampB" aria-label="B 时码" title="分、秒、帧（30 fps）">00:00:00</output></label>
+      </div>
+      <div class="ab-stage" id="duo">
+        <div class="screen a"><video id="a" aria-label="视频 A" playsinline muted preload="auto"></video><b>A</b></div>
+        <div class="screen b"><video id="b" aria-label="视频 B" playsinline muted preload="auto"></video><b>B</b></div>
+        <div id="edge" hidden><span data-icon="split"></span></div>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="左右对比位置" hidden>
+        <div id="compareStatus" role="status" hidden></div>
+      </div>
+      <div class="transport">
+        <div class="row controls">
+          <button class="icon-btn" id="rewind" title="回到开头" aria-label="回到开头" data-icon="rewind"></button>
+          <button class="icon-btn" id="prevFrame" title="上一帧" aria-label="上一帧" data-icon="prev"></button>
+          <button id="abPlay" title="同步播放" aria-label="同步播放" data-icon="play"></button>
+          <button class="icon-btn" id="nextFrame" title="下一帧" aria-label="下一帧" data-icon="next"></button>
+        </div>
+        <div class="scrubber"><output id="abTime">00:00</output><input type="range" id="abRange" min="0" max="1000" value="0" aria-label="同步进度"><output id="abEnd">00:00</output></div>
+        <div class="row modes">
+          <select id="align" aria-label="同步方式"><option value="relative">按进度同步</option><option value="seconds">按秒同步</option></select>
+          <select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <select id="listen" aria-label="监听音轨"><option value="none">静音</option><option value="a">听 A</option><option value="b">听 B</option></select>
+        </div>
+      </div>
+      <div id="compareChapters" class="row"></div>
+      <div class="between compare-table-title"><h2>作品信息</h2><label class="row"><input type="checkbox" id="differences">只看差异</label></div>
+      <div id="comparisonTable"></div>
+    </div>
+  </main>
+  <dialog id="previewPicker" aria-labelledby="pickerTitle" aria-describedby="pickerHelp">
+    <div class="dialog-heading">
+      <h2 id="pickerTitle">选择预览视频</h2>
+      <button class="icon-btn" id="dismissPicker" aria-label="关闭选片" data-icon="close"></button>
+    </div>
+    <p id="pickerHelp">仅用于当前对话的预览，不会自动发送给 Bot。</p>
+    <div class="picker-tools">
+      <label class="picker-search"><span data-icon="search"></span><input id="pickerQuery" type="search" maxlength="100" aria-label="搜索可选视频" placeholder="搜索片名或标签" autocomplete="off"></label>
+      <select id="pickerScope" aria-label="筛选可选视频"></select>
+    </div>
+    <div id="pickerBar">
+      <button class="link-btn" id="pickVisible">全选结果</button>
+      <span id="pickerTotal" role="status"></span>
+      <button class="link-btn" id="pickNone">全部取消</button>
+    </div>
+    <div id="pickerResults" role="group" aria-label="作品库视频"></div>
+    <footer>
+      <strong id="pickerCount" aria-live="polite"></strong>
+      <button class="secondary" id="cancelPicker">取消</button>
+      <button class="primary" id="applyPicker">完成</button>
+    </footer>
+  </dialog>
+  <div id="popover" hidden></div>
+  <dialog id="prompts" aria-labelledby="promptTitle">
+    <div class="dialog-heading"><h2 id="promptTitle">制作灵感</h2><button class="icon-btn" id="closeIdeas" aria-label="关闭灵感" data-icon="close"></button></div>
+    <p>选一条填入草稿，修改后再发送。</p>
+    <button data-example="cinema"><span data-icon="film"></span><span><strong>傍晚出海</strong><small>电影感 · 12 秒 · 横屏</small></span><span data-icon="right"></span></button>
+    <button data-example="fluid"><span data-icon="music"></span><span><strong>微光耳机新品</strong><small>轻快产品 · 9 秒 · 横屏</small></span><span data-icon="right"></span></button>
+    <button data-example="pulse"><span data-icon="tall"></span><span><strong>周末音乐节</strong><small>强节奏宣传 · 6 秒 · 竖屏</small></span><span data-icon="right"></span></button>
+  </dialog>
+  <aside id="renderTask" hidden aria-live="polite"></aside>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="modal"><form id="form">
+    <div class="dialog-heading"><h2 id="dialogTitle"></h2><button type="button" data-icon="close" id="dismiss" class="icon-btn" aria-label="关闭"></button></div>
+    <div id="fields"></div>
+    <p id="formError" role="alert" hidden></p>
+    <footer><button id="cancel" type="button" class="secondary">取消</button><button id="confirm" class="primary">保存</button></footer>
+  </form></dialog>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

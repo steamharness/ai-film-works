@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.633,
+    "end": 2.533,
+    "zh": "报名工具做好了",
+    "en": "Your signup tool is ready."
+  },
+  {
+    "start": 2.533,
+    "end": 4.533,
+    "zh": "怎么交给另一个团队用？",
+    "en": "How can another team use it?"
+  },
+  {
+    "start": 5.867,
+    "end": 8.633,
+    "zh": "把报名助手、统计流程和看板",
+    "en": "Bundle the assistant, workflow and board"
+  },
+  {
+    "start": 8.633,
+    "end": 10.2,
+    "zh": "打成一个项目包",
+    "en": "into a single project."
+  },
+  {
+    "start": 11.433,
+    "end": 13.667,
+    "zh": "审核通过后确认上架",
+    "en": "Confirm the listing after review."
+  },
+  {
+    "start": 13.667,
+    "end": 15.533,
+    "zh": "别人就能从商店导入",
+    "en": "Others can then import it."
+  }
+]

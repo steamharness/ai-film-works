@@ -1,0 +1,33 @@
+{
+  "id": "b99f6e1c-9a6c-4365-b556-5011ff44b788",
+  "name": "AI 制片厂",
+  "version": "0.1.0",
+  "projectInfo": {
+    "localizedNames": { "zh-CN": "AI 制片厂", "en": "AI Film Works" },
+    "platformSupport": { "mode": "agnostic" }
+  },
+  "projectCard": { "icon": "zap", "iconBackgroundColor": "#B6381A", "iconColor": "#FFF7EC" },
+  "defaultEntry": "main",
+  "entries": [
+    {
+      "entryId": "main", "name": "AI 作品库", "type": "kanban", "root": ".",
+      "entry": "dist/steamharness/build/main/index.html",
+      "configuration": "configuration.json",
+      "projectCard": { "icon": "boxes", "iconBackgroundColor": "#24534F", "iconColor": "#F5FFF7" },
+      "businessMethods": {
+        "videos.list": { "entryId": "films", "entrypointId": "catalog" },
+        "videos.get": { "entryId": "films", "entrypointId": "detail" }
+      }
+    },
+    {
+      "entryId": "director", "name": "AI 导演", "type": "bot", "root": ".",
+      "entry": "director.ts",
+      "projectCard": { "icon": "bot", "iconBackgroundColor": "#593778", "iconColor": "#FEF5FF" }
+    },
+    {
+      "entryId": "films", "name": "AI 制片线", "type": "workflow", "root": ".",
+      "entry": "films.ts",
+      "projectCard": { "icon": "workflow", "iconBackgroundColor": "#294063", "iconColor": "#F4F9FF" }
+    }
+  ]
+}

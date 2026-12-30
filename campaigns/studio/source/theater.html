@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>SteamHarness Studio · 功能宣传片</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
+html{color-scheme:dark;background:#08121f;color:#f2f6ff;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{max-width:1760px;margin:auto;padding:0 clamp(18px,4vw,80px) 38px}
+header,header>div,.meta,.navigation,.control,.tools,.row,footer{display:flex;align-items:center}
+header{padding:29px 0 24px;border-bottom:1px solid #263547;justify-content:space-between;gap:20px}
+header>div{gap:10px;font-size:24px;font-weight:700;letter-spacing:-.03em}
+header img{width:47px;height:47px;margin-left:-7px}header b{margin-left:10px;padding:2px 11px;border-left:1px solid #33465c;color:#bdd0e2;font-size:16px;font-weight:470;letter-spacing:.04em}
+.meta{gap:14px;color:#b9cbdf;font-size:13px}.meta span+span{border-left:1px solid #30445d;padding-left:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(306px,25vw,405px);gap:clamp(22px,2.8vw,48px);margin-top:30px}
+article{min-width:0}
+video{aspect-ratio:16/9;background:#050912;display:block;width:100%;border:1px solid #213753;border-radius:15px;overflow:hidden;box-shadow:0 14px 40px #02080d55}
+.navigation{margin:22px 0 12px;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:clamp(22px,2vw,32px);font-weight:650;line-height:1.3;letter-spacing:-.015em}
+a,button{font:inherit;font-weight:520;text-decoration:none;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #85d8ff;outline-offset:2px}
+.control,.tools{gap:9px}.tools button,.tools a{font-size:13px;background:#14263b;border:1px solid #263c56;color:#e5efff;padding:7px 13px;border-radius:8px;white-space:nowrap}
+.tools a{background:#b0e0ff;color:#071e31;border-color:#b0e0ff}
+.tools button:hover,.row:hover,.cue:hover{background:#203854}a:hover{background:#daf2ff}
+button:disabled{opacity:.4;cursor:default}#desc{font-size:16px;color:#b4c8e0;line-height:1.62}
+.control{justify-content:space-between;margin-bottom:12px}h2{font-size:17px;letter-spacing:.04em}
+label{display:flex;align-items:center;gap:6px;font-size:13px;color:#b6cce1;cursor:pointer}
+input{accent-color:#71cbff;width:16px;height:16px}
+.row{width:100%;text-align:left;padding:8px 9px;gap:12px;border-radius:10px;min-height:64px;border:1px solid transparent}
+.row img{height:auto;aspect-ratio:16/9;width:clamp(82px,7.3vw,108px);border-radius:6px;object-fit:cover}
+.row span{display:block;min-width:0;flex:1}.row strong{font-size:15px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;font-size:12px;font-weight:430;margin-top:2px;color:#9fb3cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+time{font:12px/1.5 Menlo,monospace;color:#a1b5cf}.row[aria-current=true]{background:#173351;border-color:#305b7f}.row[aria-current=true] strong,.row[aria-current=true] time{color:#a0ddff}
+#chapters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.cue{font-size:13px;white-space:nowrap;padding:7px 11px;display:flex;align-items:center;gap:10px;border:1px solid #273a52;border-radius:8px;color:#c4d9ed}
+.cue[aria-current=true]{background:#172f49;border-color:#47749a;color:#ecf6ff}
+.cue[aria-current=true] time{color:#85d3ff}
+footer{gap:9px;flex-wrap:wrap;padding:19px 0;border-top:1px solid #253345;color:#8da5bc;font-size:12px;margin-top:30px}
+footer span{margin-left:auto}
+@media(max-width:1050px){main{grid-template-columns:1fr}#playlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.row img{width:105px}.meta span:first-child{display:none}.meta span+span{border:0;padding:0}}
+@media(max-width:680px){header{padding:15px 0;gap:8px}header>div{gap:6px;font-size:18px}header img{width:34px;height:34px;margin-left:-5px}header b,.meta span:last-child{display:none}.meta span:first-child{display:block}.meta{font-size:12px;gap:10px}main{margin-top:17px;gap:10px}#playlist{grid-template-columns:1fr}.navigation{margin-top:16px}#desc{font-size:14px}.cue{padding:6px 9px;font-size:12px}.row img{width:92px}.row strong{font-size:14px}.tools{gap:6px}.tools button,.tools a{padding:6px 12px}footer span{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div><img alt="" src="data:image/svg+xml;base64,MARK_DATA">SteamHarness Studio<b>功能宣传片</b></div>
+<div class="meta"><span>9 支影片</span><span>02:54</span><span>1080p · 30 fps</span></div></header>
+<main>
+<article>
+  <video id="movie" controls playsinline preload="metadata" aria-label="SteamHarness Studio 功能宣传片"></video>
+  <div class="navigation"><h1 id="title"></h1><div class="tools">
+    <button id="prev">上一支</button><button id="next">下一支</button><a id="download" download>下载原片 ↓</a>
+  </div></div>
+  <p id="desc"></p><div id="chapters" aria-label="跳到章节"></div>
+</article>
+<aside><div class="control"><h2>选集</h2><label><input type="checkbox" id="continuous" checked>顺序连播</label></div><nav id="playlist" aria-label="宣传片列表"></nav></aside>
+</main>
+<footer>画面按 Studio 功能重绘，使用示例数据。<span>SteamHarness Studio　/　MP4 · H.264 · AAC</span></footer>
+<script>
+const films=FILMS_DATA;
+const $=id=>document.getElementById(id);
+const video=$('movie');
+let current=0;
+const clock=t=>'00:'+String(Math.floor(t)).padStart(2,'0')+(Number.isInteger(t)?'':(t%1).toFixed(2).slice(1));
+function text(tag,value){const e=document.createElement(tag);e.textContent=value;return e}
+function mark(){const index=films[current].scenes.findLastIndex(s=>s.at<=video.currentTime+.001);
+  [...$('chapters').children].forEach((el,i)=>el.setAttribute('aria-current',String(i===index)))}
+function start(){video.play().catch(()=>{});}
+function choose(index,play=true){
+  if(index<0||index>=films.length)return;
+  current=index;
+  const f=films[index];
+  video.pause();video.poster=f.poster;video.src=f.file;video.setAttribute('aria-label',f.title);
+  $('title').textContent=f.title;$('desc').textContent=f.desc;
+  $('download').href=f.file;$('download').download=f.file;
+  $('prev').disabled=index===0;$('next').disabled=index===films.length-1;
+  [...$('playlist').children].forEach((el,i)=>el.setAttribute('aria-current',String(i===index)));
+  $('chapters').replaceChildren(...f.scenes.map(s=>{
+    const b=document.createElement('button');b.className='cue';b.title=s.line;
+    b.append(text('time',clock(s.at)),text('span',s.title));
+    b.onclick=()=>{video.currentTime=s.at;start()};return b;
+  }));
+  mark();if(play)start();
+}
+films.forEach((f,i)=>{
+  const b=document.createElement('button');b.className='row';b.title=f.title;
+  const img=document.createElement('img');img.src=f.poster;img.alt='';
+  const copy=document.createElement('span');copy.append(text('strong',f.name),text('small',f.hint));
+  b.append(img,copy,text('time',clock(f.seconds)));b.onclick=()=>choose(i);$('playlist').append(b);
+});
+$('prev').onclick=()=>choose(current-1);$('next').onclick=()=>choose(current+1);
+video.addEventListener('timeupdate',mark);
+video.addEventListener('ended',()=>{if($('continuous').checked)choose(current+1)});
+choose(0,false);
+</script>
+</body>
+</html>

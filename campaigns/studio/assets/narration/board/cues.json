@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.533,
+    "end": 2.367,
+    "zh": "同一块报名看板",
+    "en": "Will your dashboard still be readable"
+  },
+  {
+    "start": 2.367,
+    "end": 4.733,
+    "zh": "放到手机上还能看清吗？",
+    "en": "on a phone?"
+  },
+  {
+    "start": 5.867,
+    "end": 8.5,
+    "zh": "市集总共160 个名额",
+    "en": "There are 160 spots."
+  },
+  {
+    "start": 8.5,
+    "end": 10.933,
+    "zh": "已经有126 人报名",
+    "en": "126 are taken."
+  },
+  {
+    "start": 11.433,
+    "end": 14.0,
+    "zh": "切换手机、平板和卡片",
+    "en": "Check the layout on a phone,"
+  },
+  {
+    "start": 14.0,
+    "end": 15.633,
+    "zh": "看看排版合不合适",
+    "en": "a tablet and a card."
+  }
+]

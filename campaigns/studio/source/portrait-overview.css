@@ -1,0 +1,25 @@
+.intro .scene-content{padding:100px 51px;gap:35px}
+.intro .vortex{width:276px;height:276px}
+.intro h1{font-size:88px;letter-spacing:-.049em}
+.intro .promise{font-size:46px;margin-top:9px}
+.intro .eight{font-size:34px;margin-top:9px}
+.intro .medal{width:409px;height:409px}
+.medal-0{left:48px;top:129px}
+.medal-1{right:44px;top:154px}
+.medal-2{left:24px;bottom:155px}
+.medal-3{right:62px;bottom:171px}
+.mount .scene-content{padding:122px 53px 170px;gap:38px}
+.short-header,.short-foot{padding:0 21px}
+.short-header .brand{font-size:38px}
+.overview-number{font-size:30px}
+.short-stage{flex-direction:column;justify-content:center;gap:43px}
+.short-name{width:100%;position:relative;padding:13px 22px;gap:19px}
+.short-name .medal{position:absolute;right:0;top:0;width:291px;height:291px;margin:0}
+.short-name .en{font-size:30px}
+.short-name h2{font-size:104px}
+.short-name p{font-size:44px}
+.cutout{width:974px;height:1048px;border-radius:36px}
+.short-foot{font-size:26px}
+.short-foot .gauge{gap:11px}
+.short-foot .gauge i{width:59px;height:6px}
+.short-foot .gauge .on{width:88px}

@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.4,
+    "end": 2.7,
+    "zh": "想做一支音乐节预告？",
+    "en": "Need a festival teaser?"
+  },
+  {
+    "start": 2.7,
+    "end": 4.967,
+    "zh": "在看板里打开视频导演",
+    "en": "Open the video director from your board."
+  },
+  {
+    "start": 5.867,
+    "end": 7.667,
+    "zh": "指定6 秒竖屏",
+    "en": "Ask for a six-second teaser."
+  },
+  {
+    "start": 7.667,
+    "end": 10.333,
+    "zh": "导演写分镜，工作流来渲染",
+    "en": "The Bot plans it and the workflow renders it."
+  },
+  {
+    "start": 11.433,
+    "end": 13.267,
+    "zh": "成片就在对话里",
+    "en": "Play it right in the chat."
+  },
+  {
+    "start": 13.267,
+    "end": 15.633,
+    "zh": "点开标题，还能回到看板",
+    "en": "Select the title to open it on the board."
+  }
+]

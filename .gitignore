@@ -1,0 +1,11 @@
+node_modules/
+.checks/
+dist/steamharness/cache/
+dist/steamharness/tmp/
+dist/steamharness/reports/
+dist/steamharness/release/
+videos/
+.env
+.env.*
+*.log
+.DS_Store
